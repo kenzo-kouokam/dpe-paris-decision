@@ -32,7 +32,7 @@ if vue == "Évolution dans le temps":
                 "annee": "Année", "arrondissement": "Arrondissement"})
     fond(fig)
     fig.update_layout(height=620, margin=dict(l=0, r=0, t=0, b=0), coloraxis_colorbar=dict(tickformat=".0%", title=""))
-    st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+    st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     c.note("Appuyez sur ▶ pour voir l'évolution. Les variations mêlent rénovations réelles, changement des logements "
            "mis en vente ou en location, et réformes du calcul (petites surfaces en juillet 2024, électricité en "
            "janvier 2026), qui améliorent des étiquettes sans travaux. Seuls les arrondissements avec au moins 10 DPE dans l'année sont affichés.")
@@ -60,7 +60,7 @@ else:
         fond(fig)
         fig.update_layout(height=520, margin=dict(l=0, r=0, t=0, b=0),
                           coloraxis_colorbar=dict(tickformat="+.0%", title=""))
-        st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+        st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     with d:
         fig = px.scatter(x, x="reel", y="predit", size="n", text="arrondissement", size_max=34,
                          color_discrete_sequence=[c.ENCRE],
@@ -69,7 +69,7 @@ else:
         fig.add_shape(type="line", x0=0, y0=0, x1=lim[1], y1=lim[1], line=dict(color="#BBB", dash="dot"))
         fig.update_traces(textfont=dict(color="white", size=10), marker=dict(opacity=.85))
         fig.update_layout(height=520, xaxis_tickformat=".0%", yaxis_tickformat=".0%", xaxis_range=lim, yaxis_range=lim)
-        st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+        st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     c.note("Au-dessus de la diagonale, l'outil surestime le risque. Prédictions publiées uniquement agrégées par "
            "arrondissement (au moins 10 DPE), jamais par logement. Contours des "
            "arrondissements : Ville de Paris (ODbL).")

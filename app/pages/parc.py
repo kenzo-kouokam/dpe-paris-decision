@@ -60,7 +60,7 @@ if mode == "Rejouer sur 1 000 vrais DPE":
         fig.update_layout(height=300, title=dict(text=c.METHODES[m][0], font=dict(size=15)),
                           xaxis=dict(visible=False), yaxis=dict(visible=False), margin=dict(l=0, r=0, t=36, b=0))
         with col:
-            st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+            st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     c.note("Chaque carré est un appartement, dans l'ordre où la méthode le ferait diagnostiquer (de gauche à droite, "
            "de haut en bas). En couleur : les appartements diagnostiqués en 2027, avec leur vraie étiquette. "
            "Les carrés orange et rouges sont les passoires trouvées à temps.")
@@ -98,7 +98,7 @@ else:
         liste = df.sort_values(col).head(cap)
         st.markdown(f"**Les {cap} appartements à diagnostiquer en premier**")
         st.dataframe(liste.drop(columns=[k for k in df.columns if k.startswith("rang_")])
-                     .assign(score_outil=lambda d: d.score_outil.round(3)), use_container_width=True, hide_index=True)
+                     .assign(score_outil=lambda d: d.score_outil.round(3)), width="stretch", hide_index=True)
         st.download_button("Télécharger la liste priorisée", liste.to_csv(index=False).encode("utf-8"),
                            "liste_diagnostics_2027.csv", "text/csv")
         c.note("Le score de l'outil sert à classer les appartements entre eux, pas à prédire une probabilité "

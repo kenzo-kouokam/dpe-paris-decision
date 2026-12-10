@@ -99,7 +99,7 @@ with onglets[0]:
     fig.update_layout(height=380, xaxis_title="Coût total 2027-2031 · barre : scénario central · trait : 8 cas sur 10",
                       xaxis_tickformat="~s", xaxis_ticksuffix=" €",
                       xaxis_range=[0, max(v["p90"] for v in opt.values()) * 1.16])
-    st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+    st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
 
     tab = pd.DataFrame([{
         "Option": OPTIONS[k], "Coût central": c.eur(v["cout"]), "8 cas sur 10": f"{c.eur(v['p10'])} – {c.eur(v['p90'])}",
@@ -108,7 +108,7 @@ with onglets[0]:
         "Traitées à temps": f"{v['a_temps']:.0f}", "Locataires en logement non conforme": f"{v['locataires_non_conformes']:.0f}",
         "Mois de vacance": f"{v['mois_vacance']:.0f}",
     } for k, v in opt.items()])
-    st.dataframe(tab, hide_index=True, use_container_width=True)
+    st.dataframe(tab, hide_index=True, width="stretch")
     c.note("Vendre compare une perte patrimoniale ponctuelle (la décote) à des coûts sur cinq ans : c'est un ordre "
            "de grandeur. Montants non actualisés, sans aide publique (MaPrimeRénov' bailleurs est réservée aux "
            "particuliers très modestes). Coûts de l'outil : 15 k€ de mise en place, 5 k€ de conformité, 4 k€ par an.")
@@ -133,7 +133,7 @@ with onglets[1]:
     fig.update_layout(barmode="stack", height=380, yaxis_title=f"€ pour une passoire de {surf:.0f} m²", bargap=.45)
     g, d = st.columns([1.4, 1])
     with g:
-        st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+        st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     with d:
         st.markdown(f"#### {c.eur(t2 - t1)} d'écart par appartement")
         st.markdown(f"Une passoire découverte à la fin de son bail ne peut pas être relouée : les travaux se font "
@@ -163,7 +163,7 @@ with onglets[2]:
                   annotation_position="top left")
     fig.update_layout(height=400, xaxis_title="Part du parc diagnostiquée et rénovée en 2027 (%)",
                       yaxis_title="Économie par rapport à l'inaction (€)", yaxis_tickformat="~s")
-    st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+    st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     c.note(f"Taux de repérage mesurés sur les DPE de {annee}, jamais vus par l'outil. Quand la capacité "
            "approche 100 %, l'ordre de passage ne compte plus : tout diagnostiquer devient la meilleure option.")
 
@@ -183,7 +183,7 @@ with onglets[3]:
     fig.add_vline(x=0, line_color="#999", line_dash="dot")
     fig.update_layout(barmode="overlay", height=360, xaxis_title=f"Économie de « {OPTIONS[opt_sens]} » vs inaction (€)",
                       xaxis_tickformat="~s")
-    st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+    st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     g, d = st.columns(2)
     with g:
         c.carte(c.eur(r["seuil_recommandation"] or 0), "seuil de bascule : sous cet écart par appartement entre "
@@ -206,7 +206,7 @@ with onglets[4]:
         fig.add_vline(x=0, line_color="#333")
         fig.update_layout(height=340, bargap=.05, xaxis_title="Gain de l'outil par rapport aux « plus petits d'abord » (€)",
                           yaxis_title="Part des scénarios", yaxis_tickformat=".0%", xaxis_tickformat="~s")
-        st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+        st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     with d:
         c.carte(c.eur(v["central"]), f"apportés par l'outil en plus de la règle simple (DPE {annee}), "
                 "coûts de l'outil déduits", "encre", f"8 cas sur 10 : {c.eur(v['p10'])} – {c.eur(v['p90'])}")

@@ -50,14 +50,14 @@ with t1:
                                  marker=dict(size=9), hovertemplate="%{x} : %{y:.1%}<extra>" + nom + "</extra>"))
     fig.update_layout(height=400, yaxis_tickformat=".0%", yaxis_title="Passoires trouvées avec 20 % du parc",
                       xaxis=dict(tickmode="array", tickvals=annees))
-    st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+    st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     tab = perf.assign(Méthode=perf.methode.map(lambda m: c.METHODES[m][0]))
     tab = tab[["annee", "Méthode", "n", "part_fg", "rappel_20", "precision_20", "auc_pr", "auc_roc"]].rename(columns={
         "annee": "Année de test", "n": "DPE testés", "part_fg": "Part F/G", "rappel_20": "Rappel à 20 %",
         "precision_20": "Précision à 20 %", "auc_pr": "AUC PR", "auc_roc": "AUC ROC"})
     st.dataframe(tab.style.format({"Part F/G": "{:.1%}", "Rappel à 20 %": "{:.1%}", "Précision à 20 %": "{:.1%}",
                                    "AUC PR": "{:.3f}", "AUC ROC": "{:.3f}", "DPE testés": "{:,.0f}"}),
-                 hide_index=True, use_container_width=True, height=330)
+                 hide_index=True, width="stretch", height=330)
     c.note("La courbe violette en pointillés est l'outil figé, appris une fois pour toutes sur 2021-2022 : "
            "l'écart avec l'outil ré-entraîné chaque année mesure ce que coûtent les réformes du DPE.")
 
@@ -76,7 +76,7 @@ with t2:
     fig.add_vline(x=budget, line_color=c.ACCENT, line_dash="dash")
     fig.update_layout(height=430, xaxis_title="Part du parc diagnostiquée (%)", yaxis_title="Part des F/G trouvés",
                       yaxis_tickformat=".0%")
-    st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+    st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     cols = st.columns(4)
     for col, m in zip(cols, ["outil", "logit", "petits", "avant1975"]):
         x = courbes[(courbes.annee == an) & (courbes.methode == m) & (courbes.budget == budget)]
@@ -95,7 +95,7 @@ with t3:
     fig.add_hline(y=0, line_color="#333", line_dash="dot", annotation_text="aucune différence")
     fig.update_layout(height=380, yaxis_tickformat="+.0%", xaxis=dict(tickmode="array", tickvals=annees),
                       yaxis_title="Outil − « plus petits d'abord » (points de rappel à 20 %)")
-    st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+    st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     c.note("Intervalle à 95 % obtenu en rééchantillonnant 400 fois les DPE de chaque année de test. "
            "Vert : l'intervalle reste au-dessus de zéro, l'avance de l'outil n'est pas due au hasard cette année-là.")
 
@@ -109,7 +109,7 @@ with t4:
         fig.add_trace(go.Bar(name="Prédite (outil ré-entraîné)", x=x.groupe, y=x.predit, marker_color=c.ACCENT))
         fig.add_trace(go.Bar(name="Prédite (outil figé 2021-22)", x=x.groupe, y=x.predit_fige, marker_color="#C9B6EE"))
         fig.update_layout(barmode="group", height=400, yaxis_tickformat=".0%", yaxis_title="Part F/G")
-        st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+        st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     with d:
         top = imp.head(8).iloc[::-1]
         noms = {"surface_habitable_logement": "Surface", "periode_construction": "Période de construction",
@@ -121,7 +121,7 @@ with t4:
         fig = go.Figure(go.Bar(x=top.part, y=top.variable.map(noms), orientation="h", marker_color=c.ENCRE,
                                hovertemplate="%{y} : %{x:.0%}<extra></extra>"))
         fig.update_layout(height=400, title="Ce qui aide l'outil à prédire", xaxis_tickformat=".0%")
-        st.plotly_chart(fig, use_container_width=True, config=c.CONFIG_GRAPHE)
+        st.plotly_chart(fig, width="stretch", config=c.CONFIG_GRAPHE)
     c.note("Importance par permutation sur la dernière année de test. Elle dit ce qui aide à prédire, pas ce qui "
            "cause une mauvaise étiquette : un logement ancien est mal classé parce qu'il est rarement isolé, et "
            "le calcul du DPE pénalise lui-même les petites surfaces.")
