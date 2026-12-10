@@ -1,6 +1,6 @@
 # Passoires thermiques à Paris — de la donnée à la décision
 
-**Application en ligne : _lien ajouté après déploiement_**
+**Application en ligne : https://kenzo-kouokam-dpe-paris-decision-streamlit-app-sgmurd.streamlit.app**
 
 Depuis le 1ᵉʳ janvier 2025, un logement classé **G** au diagnostic de performance énergétique (DPE) ne peut plus être loué ; les **F** suivront le 1ᵉʳ janvier 2028, les **E** en 2034. Ce projet aide une société qui loue des appartements à Paris à répondre à trois questions :
 
@@ -27,13 +27,13 @@ Depuis le 1ᵉʳ janvier 2025, un logement classé **G** au diagnostic de perfor
 
 | Option | Coût central | Économie vs inaction | Passoires traitées à temps |
 |---|---:|---:|---:|
-| Ne rien faire | 5,24 M€ | — | 0 |
-| Cibler « avant 1975 » | 4,88 M€ | 354 k€ | 55 |
-| Les plus petits d'abord | 4,83 M€ | 407 k€ | 62 |
-| **Cibler avec l'outil** | **4,69 M€** | **543 k€** | **86** |
-| Vendre les passoires | 11,38 M€ | −6,14 M€ | 0 |
+| Ne rien faire | 5,23 M€ | — | 0 |
+| Cibler « avant 1975 » | 4,87 M€ | 353 k€ | 54 |
+| Les plus petits d'abord | 4,82 M€ | 406 k€ | 62 |
+| **Cibler avec l'outil** | **4,68 M€** | **542 k€** | **86** |
+| Vendre les passoires | 11,36 M€ | −6,13 M€ | 0 |
 
-L'outil apporte **+136 k€** par rapport à la règle gratuite (fourchette 107 – 281 k€, négatif dans 0 % des 10 000 tirages) ; il est rentable dès environ 1 630 € d'écart de coût par passoire. **Recommandation : cibler les diagnostics avec l'outil, ré-entraîné chaque année.**
+L'outil apporte **+136 k€** par rapport à la règle gratuite (fourchette 107 – 280 k€, négatif dans 0 % des 10 000 tirages) ; il est rentable dès environ 1 640 € d'écart de coût par passoire. **Recommandation : cibler les diagnostics avec l'outil, ré-entraîné chaque année.**
 
 > Dans la version d'origine (export de 50 000 lignes, seulement 1 055 DPE pour 2023-2025), l'avance de l'outil sur la règle des plus petits n'était pas démontrable et l'équipe recommandait la règle gratuite. Sur la base complète, l'avance est nette et stable.
 

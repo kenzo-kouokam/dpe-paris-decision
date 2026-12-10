@@ -200,7 +200,7 @@ def sensibilite(h: Hypotheses, courbes: pd.DataFrame, annee: int, option: str = 
 if __name__ == "__main__":
     stats = json.loads((ART / "stats.json").read_text())
     courbes = charger_courbes()
-    h = Hypotheses(part_fg=stats["part_fg_par_annee"][str(stats["annee_ref"])],
+    h = Hypotheses(part_fg=round(stats["part_fg_par_annee"][str(stats["annee_ref"])], 3),
                    surface=round(stats["surface_moyenne_fg"], 1))
     r = resume(h, courbes, stats["annee_ref"])
     (ART / "chiffrage.json").write_text(json.dumps(r, ensure_ascii=False, indent=2, default=float))

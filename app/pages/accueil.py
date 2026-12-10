@@ -10,7 +10,7 @@ part_ref = s["part_fg_par_annee"][ref]
 
 @st.cache_data
 def scenario_central():
-    h = Hypotheses(part_fg=part_ref, surface=round(s["surface_moyenne_fg"], 1))
+    h = Hypotheses(part_fg=round(part_ref, 3), surface=round(s["surface_moyenne_fg"], 1))
     return resume(h, charger_courbes(), s["annee_ref"], n=4000)
 
 
