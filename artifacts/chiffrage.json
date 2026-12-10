@@ -1,0 +1,129 @@
+{
+  "hypotheses": {
+    "n_appartements": 1000,
+    "part_fg": 0.2074,
+    "capacite": 0.2,
+    "surface": 38.1,
+    "loyer": 24.2,
+    "renovation": 450.0,
+    "surcout_urgence": 0.15,
+    "vacance_tard": 6.0,
+    "vacance_temps": 1.0,
+    "decote": 0.15,
+    "prix_m2": 9600.0,
+    "prix_dpe": 190.0,
+    "outil_ponctuel": 15000.0,
+    "conformite_ponctuel": 5000.0,
+    "outil_annuel": 4000.0,
+    "cout_locataire": 2000.0,
+    "horizon": 5
+  },
+  "annee_ref": 2026,
+  "rappels": {
+    "petits": 0.2989461582678674,
+    "outil": 0.4170147537842498,
+    "avant1975": 0.2630388963402951
+  },
+  "ecart_unitaire": 7181.850000000002,
+  "n_fg": 207.4,
+  "options": {
+    "inaction": {
+      "cout": 5236615.638,
+      "p10": 4305426.003579923,
+      "p90": 7073682.310248458,
+      "a_temps": 0.0,
+      "ponctuel": 0.0,
+      "recurrent": 0.0,
+      "locataires_non_conformes": 207.4,
+      "cout_locataires": 414800.0,
+      "mois_vacance": 1244.4,
+      "economie": 0.0,
+      "economie_p10": 0.0,
+      "economie_p90": 0.0
+    },
+    "petits": {
+      "cout": 4829330.644794789,
+      "p10": 3905229.1508986047,
+      "p90": 6478315.684435838,
+      "a_temps": 62.0014332247557,
+      "ponctuel": 38000.0,
+      "recurrent": 0.0,
+      "locataires_non_conformes": 145.39856677524432,
+      "cout_locataires": 290797.1335504886,
+      "mois_vacance": 934.3928338762216,
+      "economie": 407284.9932052111,
+      "economie_p10": 304973.41309169045,
+      "economie_p90": 691049.7302396721
+    },
+    "outil": {
+      "cout": 4693465.619276874,
+      "p10": 3760654.655310746,
+      "p90": 6249710.753052801,
+      "a_temps": 86.48885993485341,
+      "ponctuel": 58000.0,
+      "recurrent": 20000.0,
+      "locataires_non_conformes": 120.9111400651466,
+      "cout_locataires": 241822.2801302932,
+      "mois_vacance": 811.955700325733,
+      "economie": 543150.0187231265,
+      "economie_p10": 423269.40948452684,
+      "economie_p90": 958076.0372108178
+    },
+    "avant1975": {
+      "cout": 4882815.074820847,
+      "p10": 3935273.035662802,
+      "p90": 6503382.268477711,
+      "a_temps": 54.554267100977206,
+      "ponctuel": 38000.0,
+      "recurrent": 0.0,
+      "locataires_non_conformes": 152.8457328990228,
+      "cout_locataires": 305691.4657980456,
+      "mois_vacance": 971.6286644951141,
+      "economie": 353800.563179153,
+      "economie_p10": 291484.76149551355,
+      "economie_p90": 654048.5626554635
+    },
+    "vendre": {
+      "cout": 11378793.6,
+      "p10": 9395982.171162644,
+      "p90": 14490757.880019628,
+      "a_temps": 0.0,
+      "ponctuel": 0.0,
+      "recurrent": 0.0,
+      "locataires_non_conformes": 207.4,
+      "cout_locataires": 414800.0,
+      "mois_vacance": 1244.4,
+      "economie": -6142177.961999999,
+      "economie_p10": -9140733.954427142,
+      "economie_p90": -3441024.9512196435
+    },
+    "tout": {
+      "cout": 3937099.9480000003,
+      "p10": 3053387.4995871545,
+      "p90": 5287151.466139245,
+      "a_temps": 207.4,
+      "ponctuel": 190000.0,
+      "recurrent": 0.0,
+      "locataires_non_conformes": 0.0,
+      "cout_locataires": 0.0,
+      "mois_vacance": 207.4,
+      "economie": 1299515.69,
+      "economie_p10": 937877.9707034817,
+      "economie_p90": 2121572.7802122324
+    }
+  },
+  "valeur_outil": {
+    "central": 135865.02551791538,
+    "p10": 107058.62437082054,
+    "p90": 280757.34278776014,
+    "part_negative": 0.0,
+    "vs_avant1975": 189349.45554397348
+  },
+  "seuil_outil": 1633.4913616507315,
+  "seuil_recommandation": 612.8890579391881,
+  "recommandation": {
+    "option": "outil",
+    "ton": "succes",
+    "texte": "L'outil trouve nettement plus de passoires que la règle simple, et son avance tient dans au moins 80 % des scénarios : il vaut son coût."
+  }
+}

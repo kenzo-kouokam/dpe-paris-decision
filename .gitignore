@@ -1,0 +1,11 @@
+# Données : régénérables depuis l'API ADEME (voir README)
+data/
+# Environnements et caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+# Notes personnelles
+immobilier.md
+.claude/

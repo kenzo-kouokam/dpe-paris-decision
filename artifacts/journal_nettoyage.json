@@ -1,0 +1,19 @@
+{
+  "lignes brutes": 851636,
+  "après doublons": 851636,
+  "après DPE remplacés": 851631,
+  "après contrôles": 847298,
+  "lignes finales": 847298,
+  "periode": [
+    "01/07/2021",
+    "09/12/2026"
+  ],
+  "valeurs manquantes (%)": {
+    "nombre_niveau_immeuble": 65.2,
+    "classe_inertie_batiment": 0.4,
+    "numero_etage_appartement": 9.0,
+    "hauteur_sous_plafond": 0.1,
+    "logement_traversant": 32.3,
+    "annee_construction": 49.8
+  }
+}
